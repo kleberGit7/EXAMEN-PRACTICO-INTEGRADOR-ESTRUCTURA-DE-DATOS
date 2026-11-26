@@ -22,6 +22,8 @@ public class Main {
             System.out.println("7. Atender Solicitud FIFO / Deshacer LIFO (M2)");
             System.out.println("8. Consultar Red de Laboratorios BFS/DFS (M4)");
             System.out.println("9. Recomendar Contactos Sociales (M5)");
+            System.out.println("10. Listar Estudiantes (M1)");
+            System.out.println("11. Actualizar Estudiante (M1)");
             System.out.println("0. Salir");
             System.out.print("Seleccione una opcion: ");
 
@@ -72,6 +74,20 @@ public class Main {
                         System.out.print("Usuario (ej. Ana): ");
                         String u = sc.nextLine();
                         System.out.println("Recomendaciones: " + service.redSocial.recomendarContactos(u));
+                    }
+                    case 10 -> {
+                        System.out.println("\n--- Lista de Estudiantes ---");
+                        System.out.println(service.lista.listar());
+                    }
+                    case 11 -> {
+                        System.out.print("Matrícula a actualizar: ");
+                        int m = Integer.parseInt(sc.nextLine());
+                        System.out.print("Nuevo nombre: ");
+                        String nuevoNombre = sc.nextLine();
+                        System.out.print("Nueva carrera: ");
+                        String nuevaCarrera = sc.nextLine();
+                        boolean ok = service.lista.actualizar(m, nuevoNombre, nuevaCarrera);
+                        System.out.println(ok ? "Estudiante actualizado." : "No encontrado.");
                     }
                     case 0 -> System.out.println("Saliendo de SIGAC-UTA...");
                     default -> System.out.println("Opcion no valida.");
